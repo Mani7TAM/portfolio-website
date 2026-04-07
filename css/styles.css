@@ -1,0 +1,988 @@
+/* ==========================================================================
+   PORTFOLIO — Minimalistic CSS
+   ==========================================================================
+   Table of Contents
+   --------------------------------------------------------------------------
+   1.  Custom Properties (Design Tokens)
+   2.  Reset / Base
+   3.  Utilities
+   4.  Typography
+   5.  Layout — Container
+   6.  Skip Link (Accessibility)
+   7.  Header & Navigation
+   8.  Hero
+   9.  Sections (shared)
+   10. About
+   11. Skills
+   12. Projects
+   13. Contact Form
+   14. Footer
+   15. Back-to-Top Button
+   16. Scroll-Reveal Animation
+   17. Responsive — Tablet  (≥ 640px)
+   18. Responsive — Desktop (≥ 1024px)
+   19. Reduced-Motion Preference
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Custom Properties (Design Tokens)
+   --------------------------------------------------------------------------
+   Easy to tweak: change colours / spacing once, and the whole site updates.
+   -------------------------------------------------------------------------- */
+:root {
+  /* — Colour palette (warm slate — professional & understated) */
+  --clr-bg:          #f8f9fa;
+  --clr-surface:     #ffffff;
+  --clr-text:        #111827;
+  --clr-text-muted:  #6b7280;
+  --clr-accent:      #374151;
+  --clr-accent-hover:#1f2937;
+  --clr-border:      #e5e7eb;
+  --clr-border-hover:#d1d5db;
+  --clr-error:       #dc2626;
+  --clr-success:     #16a34a;
+  --clr-highlight:   #4f46e5;  /* subtle indigo for focus rings only */
+
+  /* — Typography */
+  --ff-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ff-mono: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+
+  --fs-xs:   0.75rem;   /* 12px */
+  --fs-sm:   0.875rem;  /* 14px */
+  --fs-base: 1rem;      /* 16px */
+  --fs-md:   1.125rem;  /* 18px */
+  --fs-lg:   1.5rem;    /* 24px */
+  --fs-xl:   2rem;      /* 32px */
+  --fs-2xl:  2.75rem;   /* 44px */
+  --fs-3xl:  3.5rem;    /* 56px */
+
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  --lh-tight:  1.2;
+  --lh-normal: 1.6;
+
+  /* — Spacing scale */
+  --sp-xs:  0.25rem;
+  --sp-sm:  0.5rem;
+  --sp-md:  1rem;
+  --sp-lg:  1.5rem;
+  --sp-xl:  2rem;
+  --sp-2xl: 3rem;
+  --sp-3xl: 4rem;
+  --sp-4xl: 6rem;
+
+  /* — Misc */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 1px 4px rgba(0,0,0,0.03);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --header-h: 64px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset / Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Global focus-visible ring for keyboard navigation */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--clr-highlight);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Utilities
+   -------------------------------------------------------------------------- */
+
+/* Screen-reader only — hides visually but stays in the a11y tree */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Typography
+   -------------------------------------------------------------------------- */
+h1, h2, h3 {
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+
+p + p {
+  margin-top: var(--sp-md);
+}
+
+/* --------------------------------------------------------------------------
+   5. Layout — Container
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--sp-lg);
+}
+
+/* --------------------------------------------------------------------------
+   6. Skip Link (Accessibility)
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: var(--sp-md);
+  z-index: 1000;
+  padding: var(--sp-sm) var(--sp-md);
+  background: var(--clr-accent);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  transition: top var(--transition);
+}
+
+.skip-link:focus {
+  top: var(--sp-md);
+}
+
+/* --------------------------------------------------------------------------
+   7. Header & Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: rgba(248, 249, 250, 0.88);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--clr-border);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+/* Add shadow when page has scrolled (JS toggles .scrolled) */
+.site-header.scrolled {
+  box-shadow: var(--shadow-sm);
+  border-color: transparent;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-md);
+  letter-spacing: -0.02em;
+  transition: opacity var(--transition);
+}
+
+.logo:hover {
+  opacity: 0.7;
+}
+
+.logo-mark {
+  flex-shrink: 0;
+  color: var(--clr-accent);
+  transition: transform var(--transition);
+}
+
+.logo:hover .logo-mark {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+/* Mobile toggle (hamburger) */
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 28px;
+  padding: 4px 0;
+  z-index: 110;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--clr-text);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Hamburger → X animation when open */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile nav overlay */
+.primary-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--clr-bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.primary-nav.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xl);
+  text-align: center;
+}
+
+.nav-link {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  position: relative;
+  transition: color var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--clr-accent-hover);
+}
+
+/* Subtle underline micro-interaction on hover */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--clr-accent);
+  border-radius: 1px;
+  transition: width var(--transition), left var(--transition);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Active state (JS-toggled when section is in viewport) */
+.nav-link.active {
+  color: var(--clr-accent-hover);
+}
+
+.nav-link.active::after {
+  width: 100%;
+  left: 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh; /* dynamic viewport height for mobile */
+  padding-top: var(--header-h);
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--sp-3xl);
+}
+
+/* Subtle decorative line above greeting */
+.hero-line {
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: var(--clr-accent);
+  border-radius: 2px;
+  margin-bottom: var(--sp-lg);
+}
+
+/* Decorative dot grid in the hero background */
+.hero-dots {
+  position: absolute;
+  top: 50%;
+  right: -40px;
+  width: 240px;
+  height: 240px;
+  transform: translateY(-50%);
+  opacity: 0.06;
+  background-image: radial-gradient(circle, var(--clr-text) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.hero-greeting {
+  font-size: var(--fs-md);
+  color: var(--clr-text-muted);
+  margin-bottom: var(--sp-sm);
+}
+
+.hero-name {
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--sp-md);
+}
+
+.hero-tagline {
+  font-size: var(--fs-md);
+  color: var(--clr-text-muted);
+  max-width: 540px;
+  margin-bottom: var(--sp-xl);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-md);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons (shared)
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius-md);
+  letter-spacing: 0.01em;
+  transition: background var(--transition), color var(--transition),
+              box-shadow var(--transition), transform 0.15s ease,
+              border-color var(--transition);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: var(--clr-accent);
+  color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--clr-accent-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--clr-border);
+  color: var(--clr-text);
+  background: transparent;
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  border-color: var(--clr-accent);
+  color: var(--clr-accent-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: var(--fs-xs);
+}
+
+/* --------------------------------------------------------------------------
+   9. Sections (shared)
+   -------------------------------------------------------------------------- */
+.section {
+  padding-block: var(--sp-3xl);
+}
+
+.section-title {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--sp-2xl);
+  position: relative;
+  display: inline-block;
+}
+
+/* Decorative underline beneath section titles */
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--clr-accent);
+  border-radius: 2px;
+}
+
+/* Alternate background on even sections for visual rhythm */
+.section:nth-of-type(even) {
+  background: var(--clr-surface);
+}
+
+/* --------------------------------------------------------------------------
+   10. About
+   -------------------------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  gap: var(--sp-2xl);
+}
+
+.about-image-wrapper {
+  max-width: 280px;
+  margin-inline: auto;
+}
+
+.about-image {
+  border-radius: var(--radius-lg);
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--transition-slow);
+}
+
+.about-image-wrapper:hover .about-image {
+  box-shadow: var(--shadow-lg);
+}
+
+.about-text p {
+  color: var(--clr-text-muted);
+}
+
+.about-details {
+  margin-top: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.about-details li {
+  font-size: var(--fs-sm);
+}
+
+/* --------------------------------------------------------------------------
+   11. Skills
+   -------------------------------------------------------------------------- */
+.skills-grid {
+  display: grid;
+  gap: var(--sp-lg);
+}
+
+.skill-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-xl);
+  transition: transform var(--transition), box-shadow var(--transition),
+              border-color var(--transition);
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--clr-border-hover);
+}
+
+.skill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: var(--fs-md);
+  font-family: var(--ff-mono);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--sp-md);
+  color: var(--clr-accent);
+  background: var(--clr-bg);
+  border-radius: var(--radius-sm);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.skill-card:hover .skill-icon {
+  transform: scale(1.1) rotate(-3deg);
+  background: var(--clr-border);
+}
+
+.skill-name {
+  font-size: var(--fs-md);
+  margin-bottom: var(--sp-sm);
+}
+
+.skill-desc {
+  font-size: var(--fs-sm);
+  color: var(--clr-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   12. Projects
+   -------------------------------------------------------------------------- */
+.projects-grid {
+  display: grid;
+  gap: var(--sp-xl);
+}
+
+.project-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  transition: transform var(--transition), box-shadow var(--transition),
+              border-color var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--clr-border-hover);
+}
+
+.project-image-wrapper {
+  overflow: hidden;
+}
+
+.project-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.03);
+}
+
+.project-body {
+  padding: var(--sp-lg);
+}
+
+.project-name {
+  font-size: var(--fs-md);
+  margin-bottom: var(--sp-sm);
+}
+
+.project-desc {
+  font-size: var(--fs-sm);
+  color: var(--clr-text-muted);
+  margin-bottom: var(--sp-md);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+  margin-bottom: var(--sp-md);
+}
+
+.project-tags li {
+  font-size: var(--fs-xs);
+  font-family: var(--ff-mono);
+  padding: 2px 8px;
+  background: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+}
+
+.project-links {
+  display: flex;
+  gap: var(--sp-sm);
+}
+
+/* --------------------------------------------------------------------------
+   13. Contact Form
+   -------------------------------------------------------------------------- */
+.contact-intro {
+  color: var(--clr-text-muted);
+  margin-bottom: var(--sp-2xl);
+  max-width: 480px;
+}
+
+.contact-form {
+  max-width: 540px;
+}
+
+.form-group {
+  margin-bottom: var(--sp-lg);
+}
+
+.form-label {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  margin-bottom: var(--sp-xs);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--ff-body);
+  font-size: var(--fs-base);
+  color: var(--clr-text);
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-input::placeholder {
+  color: #aaa;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(55, 65, 81, 0.08);
+}
+
+/* Validation states */
+.form-input.invalid {
+  border-color: var(--clr-error);
+}
+
+.form-input.invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.form-input.valid {
+  border-color: var(--clr-success);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-error {
+  display: block;
+  margin-top: var(--sp-xs);
+  font-size: var(--fs-xs);
+  color: var(--clr-error);
+  min-height: 1em;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: var(--fs-base);
+}
+
+.form-status {
+  margin-top: var(--sp-md);
+  padding: var(--sp-md);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  display: none; /* shown by JS */
+}
+
+.form-status.success {
+  display: block;
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.form-status.error {
+  display: block;
+  background: #fce4ec;
+  color: #b71c1c;
+}
+
+/* --------------------------------------------------------------------------
+   14. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--clr-border);
+  padding-block: var(--sp-xl);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-md);
+  text-align: center;
+}
+
+.footer-copy {
+  font-size: var(--fs-sm);
+  color: var(--clr-text-muted);
+}
+
+.footer-socials {
+  display: flex;
+  gap: var(--sp-md);
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--clr-text-muted);
+  transition: color var(--transition), background var(--transition),
+              transform var(--transition);
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  color: var(--clr-accent);
+  background: rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   15. Back-to-Top Button
+   -------------------------------------------------------------------------- */
+.back-to-top {
+  position: fixed;
+  bottom: var(--sp-xl);
+  right: var(--sp-xl);
+  z-index: 90;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--clr-accent);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.back-to-top:not([hidden]) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--clr-accent-hover);
+}
+
+/* --------------------------------------------------------------------------
+   16. Scroll-Reveal Animation
+   --------------------------------------------------------------------------
+   Elements with [data-reveal] start invisible and slide up when they enter
+   the viewport (handled by IntersectionObserver in JS).
+   -------------------------------------------------------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Lazy-loaded images
+   -------------------------------------------------------------------------- */
+.lazy {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.lazy.loaded {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   17. Responsive — Tablet (≥ 640px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 640px) {
+  .hero-name {
+    font-size: var(--fs-3xl);
+  }
+
+  .about-grid {
+    grid-template-columns: 240px 1fr;
+    align-items: start;
+  }
+
+  .about-image-wrapper {
+    margin: 0;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .hero-dots {
+    width: 320px;
+    height: 320px;
+    right: 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. Responsive — Desktop (≥ 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  /* Switch hamburger to inline nav on desktop */
+  .nav-toggle {
+    display: none;
+  }
+
+  .primary-nav {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    background: transparent;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: var(--sp-xl);
+  }
+
+  .nav-link {
+    font-size: var(--fs-sm);
+  }
+
+  .section {
+    padding-block: var(--sp-4xl);
+  }
+
+  .section-title {
+    font-size: var(--fs-2xl);
+  }
+
+  .about-grid {
+    grid-template-columns: 320px 1fr;
+    gap: var(--sp-3xl);
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero-dots {
+    width: 400px;
+    height: 400px;
+    right: 60px;
+    opacity: 0.04;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. Reduced-Motion Preference
+   --------------------------------------------------------------------------
+   Respects the user's OS-level "reduce motion" setting.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
